@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>115學年度教育盃全國橋藝錦標賽</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#b3bfd5;color:#17213a;font-family:Georgia,'Noto Serif TC','Microsoft JhengHei',serif}.wrap{max-width:1140px;margin:12px auto 48px}.hero{height:292px;background:#100e67;display:flex;align-items:center;justify-content:space-around;color:#ffe45c;overflow:hidden}.mark{width:185px;text-align:center;background:white;color:#171717;padding:12px;font:bold 25px Arial}.mark b{display:block;color:#ae1717;font-size:76px;line-height:1}.cup{text-align:center;font:bold 28px Arial;letter-spacing:1px}.globe{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#77e5ff,#168aca 38%,#135a93 68%,#082f62);border:5px solid #d6bb54;display:grid;place-items:center;margin:5px auto;box-shadow:0 4px 14px #08083e;color:#ffe23e;font:bold italic 56px Georgia}.bird{font-size:90px}.nav{display:flex;background:#080808;justify-content:center;flex-wrap:wrap}.nav a{color:#ffe000;text-decoration:none;font-size:28px;font-weight:bold;padding:8px 14px}.nav a:hover,.nav a:focus,.nav a.active{background:#29265b;color:white}.panel{background:#fafafa;border-radius:9px;margin:24px 13px;padding:16px 10px 24px;box-shadow:0 1px 3px #7786a2}.title{background:#495d86;color:#ffdf37;text-align:center;padding:9px;font-size:24px;font-weight:bold}.content{padding:5px 14px}table{border-collapse:collapse;width:100%;font-size:22px;text-align:center;color:#111;font-weight:bold}th,td{border:1px solid #ae67ff;padding:13px 8px}th{padding:5px;background:#f1edff}a{color:#0000cc}a:hover{color:#7642aa}.note{font:15px/1.7 'Microsoft JhengHei',sans-serif;color:#55647b;margin:16px 8px}.section{padding:14px;font:18px/1.7 'Microsoft JhengHei',sans-serif}.section h2{color:#35496d}button{cursor:pointer;padding:8px 14px;border:1px solid #647899;background:white;border-radius:5px;color:#263958}footer{text-align:center;color:#394969;font:14px/1.6 Arial,sans-serif} [hidden]{display:none!important}@media(max-width:650px){.wrap{margin:0 auto}.hero{height:185px}.mark{width:90px;font-size:12px;padding:5px}.mark b{font-size:38px}.globe{width:105px;height:105px;font-size:30px}.cup{font-size:16px}.bird{font-size:40px}.nav a{font-size:17px;padding:8px}.panel{margin:12px 5px;padding:8px 4px}.content{padding:5px}table{font-size:15px}td,th{padding:9px 4px}.title{font-size:18px}}
+</style><style>.pdf-text{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d3dbea;border-radius:6px;padding:18px;line-height:1.9;font-family:Microsoft JhengHei,sans-serif}.section h2{font-size:19px}</style></head><body><main class="wrap"><header><div class="hero"><div class="mark"><b>♠</b> CTCBA</div><div class="cup">EDUCATION BRIDGE CUP<div class="globe">Bridge</div></div><div class="bird" aria-hidden="true">🕊</div></div><nav class="nav" aria-label="主選單"><a href="#information">Information</a><a href="#participants">Participants</a><a href="#results">Results</a><a href="#bulletins">Bulletins</a></nav></header>
+<article class="panel"><div class="title" id="heading">🔴 比賽資訊：115學年度教育盃全國橋藝錦標賽</div><div class="content" id="content"></div></article><footer>教育盃全國橋藝錦標賽 · 賽事資訊平台</footer></main>
+<script src="rules-text.js"></script>
+<script>
+const pages={information:'比賽資訊',participants:'參賽名單',results:'比賽成績',bulletins:'賽事公告'};
+const rows=[['115學年度教育盃全國橋藝錦標賽比賽辦法','查看比賽辦法','rules']];
+const pagesInfo={information:'比賽資訊',participants:'參賽名單',results:'比賽成績',bulletins:'賽事公告'};
+const pendingItems=[
+ ['葉氏盃相簿','葉氏盃相簿(雲端)'],
+ ['115年葉氏盃全國橋藝競賽比賽辦法','115年葉氏盃全國橋藝競賽比賽辦法'],
+ ['制度卡專區(雲端)','制度卡專區'],
+ ['115年葉氏盃全國橋藝競賽秩序冊','115年葉氏盃全國橋藝競賽秩序冊'],
+ ['115年葉氏盃全國橋藝競賽競賽輔助規則','115年葉氏盃全國橋藝競賽競賽輔助規則'],
+ ['佳作投稿 叫牌主打防禦','歡迎投稿中橋季刊 (shon.yang@gmail.com)'],
+ ['10牌 IMP VP換算表','10牌 IMP VP換算表']
+];
+function addPendingRows(container){
+ const body=container.querySelector('tbody');if(!body)return;
+ pendingItems.forEach((item,i)=>{const row=body.insertRow();item.forEach((label,j)=>{const cell=row.insertCell();if(j===0){cell.textContent=label;return;}const link=document.createElement('a');link.href='#pending-'+i;link.textContent=label+'（未公告）';cell.append(link);});});
+}
+function render(){
+ const key=location.hash.slice(1)||'information', isRules=key==='doc-rules';
+ const page=isRules?'information':(pagesInfo[key]?key:'information');
+ document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+page));
+ document.getElementById('heading').textContent='🔴 '+(isRules?'比賽辦法':pagesInfo[page])+'：115學年度教育盃全國橋藝錦標賽';
+ const c=document.getElementById('content');c.replaceChildren();
+ if(key.startsWith('pending-')){
+  const item=pendingItems[Number(key.slice(8))];document.getElementById('heading').textContent=item?item[0]:'比賽資訊';
+  c.innerHTML='<div class="section"><p>未公告</p><a href="#information">返回比賽資訊</a></div>';return;
+ }
+ if(isRules){
+  const section=document.createElement('div');section.className='section';
+  const tools=document.createElement('p');tools.innerHTML='<a href="比賽辦法.pdf" target="_blank" rel="noopener">開啟原始 PDF</a> ｜ <a href="比賽辦法.pdf" download>下載 PDF</a> ｜ <a href="#information">返回比賽資訊</a>';section.append(tools);
+  rulesPages.forEach((text,i)=>{const h=document.createElement('h2');h.textContent='第 '+(i+1)+' 頁';const p=document.createElement('div');p.className='pdf-text';p.textContent=text;section.append(h,p);});c.append(section);return;
+ }
+ if(page==='information'){c.innerHTML='<table><thead><tr><th>比賽資訊</th><th>文件下載</th></tr></thead><tbody><tr><td><a href="#doc-rules">115學年度教育盃全國橋藝錦標賽比賽辦法</a></td><td><a href="#doc-rules">查看比賽辦法</a> ｜ <a href="比賽辦法.pdf" download>下載 PDF</a></td></tr><tr><td><a href="#schedule-contract">115學年度教育盃合約橋牌賽程表(網頁)</a></td><td><a href="#schedule-contract">115學年度教育盃合約橋牌賽程表</a></td></tr><tr><td><a href="#schedule-mini">115學年度教育盃迷你橋牌賽程表(網頁)</a></td><td><a href="#schedule-mini">115學年度教育盃迷你橋牌賽程表(網頁)</a></td></tr></tbody></table>';addPendingRows(c);return;}
+ if(key==='schedule-contract'||key==='schedule-mini'){
+  const name=key==='schedule-contract'?'合約橋牌':'迷你橋牌';
+  document.getElementById('heading').textContent='115學年度教育盃'+name+'賽程表';
+  c.innerHTML='<div class="section"><p>賽程尚待公告。</p><a href="#information">返回比賽資訊</a></div>';return;
+ }
+ if(page==='results'){
+  document.getElementById('heading').textContent='🔴 成績公報：115年葉氏盃全國橋藝競賽';
+  const section=document.createElement('div');section.className='section';
+  const title=document.createElement('h2');const download=document.createElement('a');download.href='公開組總成績.xlsx';download.download='115年葉氏盃全國橋藝競賽公開組總成績.xlsx';download.textContent='115年葉氏盃公開組總成績榜（下載 Excel）';title.append(download);section.append(title);
+  c.append(section);return;
+ }
+ const section=document.createElement('div');section.className='section';section.innerHTML='<h2>'+pagesInfo[page]+'</h2><p>此項資訊尚未發布。</p><a href="#information">返回比賽資訊</a>';c.append(section);
+}
+window.addEventListener('hashchange',render);render();
+</script></body></html>
