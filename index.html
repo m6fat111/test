@@ -10,12 +10,11 @@ const pages={information:'比賽資訊',participants:'參賽名單',results:'比
 const rows=[['115學年度教育盃全國橋藝錦標賽比賽辦法','查看比賽辦法','rules']];
 const pagesInfo={information:'比賽資訊',participants:'參賽名單',results:'比賽成績',bulletins:'賽事公告'};
 const pendingItems=[
- ['葉氏盃相簿','葉氏盃相簿(雲端)'],
- ['115年葉氏盃全國橋藝競賽比賽辦法','115年葉氏盃全國橋藝競賽比賽辦法'],
+ ['教育盃相簿','教育盃相簿(雲端)'],
+ ['115學年度教育盃全國橋藝競賽比賽辦法','115學年度教育盃全國橋藝競賽比賽辦法'],
  ['制度卡專區(雲端)','制度卡專區'],
- ['115年葉氏盃全國橋藝競賽秩序冊','115年葉氏盃全國橋藝競賽秩序冊'],
- ['115年葉氏盃全國橋藝競賽競賽輔助規則','115年葉氏盃全國橋藝競賽競賽輔助規則'],
- ['佳作投稿 叫牌主打防禦','歡迎投稿中橋季刊 (shon.yang@gmail.com)'],
+ ['115學年度教育盃全國橋藝競賽秩序冊','115學年度教育盃全國橋藝競賽秩序冊'],
+ ['115學年度教育盃全國橋藝競賽競賽輔助規則','115學年度教育盃全國橋藝競賽競賽輔助規則'],
  ['10牌 IMP VP換算表','10牌 IMP VP換算表']
 ];
 function addPendingRows(container){
@@ -44,10 +43,8 @@ function render(){
   c.innerHTML='<div class="section"><p>賽程尚待公告。</p><a href="#information">返回比賽資訊</a></div>';return;
  }
  if(page==='results'){
-  document.getElementById('heading').textContent='🔴 成績公報：115年葉氏盃全國橋藝競賽';
-  const section=document.createElement('div');section.className='section';
-  const title=document.createElement('h2');const download=document.createElement('a');download.href='公開組總成績.xlsx';download.download='115年葉氏盃全國橋藝競賽公開組總成績.xlsx';download.textContent='115年葉氏盃公開組總成績榜（下載 Excel）';title.append(download);section.append(title);
-  c.append(section);return;
+  document.getElementById('heading').textContent='🔴 成績公報';
+  return;
  }
  const section=document.createElement('div');section.className='section';section.innerHTML='<h2>'+pagesInfo[page]+'</h2><p>此項資訊尚未發布。</p><a href="#information">返回比賽資訊</a>';c.append(section);
 }
